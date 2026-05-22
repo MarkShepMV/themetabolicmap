@@ -311,16 +311,8 @@
       <p class="hero-sub">A weekly letter from Mark &ldquo;Shep&rdquo; Shepherd on GLP-1 medications, metabolism, and the real research behind weight loss. Free. No fluff. Unsubscribe anytime.</p>
 
       <div id="signup" class="signup-card">
-        <!-- Beehiiv embed slot (Mark will paste iframe here once form is created) -->
-        <div id="beehiiv-embed" class="beehiiv-embed">
-          <!-- Paste Beehiiv iframe code here -->
-        </div>
-
-        <!-- Fallback form while Beehiiv form is being set up -->
-        <form class="signup-form fallback-form" id="fallback-form" onsubmit="handleSubmit(event)">
-          <input type="email" name="email" placeholder="Your best email address" required autocomplete="email" />
-          <button type="submit">Subscribe — Free</button>
-        </form>
+        <!-- Beehiiv subscribe form -->
+        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="4ad837c9-d51d-4f9e-8653-d261ab4d494c"></script>
 
         <p class="signup-meta">
           Join readers learning the <strong>real</strong> science of GLP-1 medicine.<br/>
@@ -384,10 +376,7 @@
     <p class="section-sub">One letter. Every Sunday. Always free.</p>
 
     <div class="signup-card">
-      <form class="signup-form" onsubmit="handleSubmit(event)">
-        <input type="email" name="email" placeholder="Your best email address" required autocomplete="email" />
-        <button type="submit">Subscribe — Free</button>
-      </form>
+      <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="4ad837c9-d51d-4f9e-8653-d261ab4d494c"></script>
       <p class="signup-meta">No spam. Unsubscribe in one click.</p>
     </div>
   </section>
@@ -428,29 +417,6 @@
 <div class="toast" id="toast">Thanks! Check your inbox.</div>
 
 <script>
-  // Fallback handler — captures email + redirects to Beehiiv hosted signup as backup
-  // Once Mark pastes the Beehiiv iframe into #beehiiv-embed and adds class="active",
-  // this fallback form auto-hides.
-  function handleSubmit(e){
-    e.preventDefault();
-    var form = e.target;
-    var email = form.querySelector('input[name="email"]').value.trim();
-    if(!email) return;
-
-    // Send to a basic mailto until Beehiiv form is wired up.
-    // Replace this with your Beehiiv subscribe endpoint when ready.
-    var subject = encodeURIComponent('New Metabolic Map subscriber: ' + email);
-    var body = encodeURIComponent('A new subscriber signed up at themetabolicmap.com:\n\n' + email);
-    window.location.href = 'mailto:Mark@GLP1Receptionist.com?subject=' + subject + '&body=' + body;
-
-    // Show toast
-    var toast = document.getElementById('toast');
-    toast.classList.add('show');
-    setTimeout(function(){toast.classList.remove('show')},3500);
-
-    form.reset();
-  }
-
   // Smooth scroll for in-page anchors
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click', function(e){
