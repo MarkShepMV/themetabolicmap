@@ -146,6 +146,117 @@
   }
   .signup-meta strong{color:#0a0a0a;font-weight:600}
 
+  /* Issue search */
+  .search-block{
+    max-width:640px;margin:0 auto 48px;
+    text-align:left;
+  }
+  .search-head{
+    text-align:center;
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:clamp(20px,2.2vw,26px);
+    line-height:1.25;letter-spacing:-0.015em;
+    color:#0a0a0a;
+    margin:0 0 18px;
+  }
+  .search-shell{position:relative}
+  .search-shell svg.search-icon{
+    position:absolute;left:20px;top:50%;
+    transform:translateY(-50%);
+    width:18px;height:18px;
+    color:#888;pointer-events:none;
+  }
+  .search-input{
+    width:100%;
+    padding:18px 52px 18px 52px;
+    font-size:17px;font-family:inherit;
+    color:#0a0a0a;
+    background:#fff;
+    border:1px solid rgba(0,0,0,0.10);
+    border-radius:18px;
+    box-shadow:0 1px 2px rgba(0,0,0,0.02);
+    transition:border-color 0.15s ease, box-shadow 0.15s ease;
+    -webkit-appearance:none;appearance:none;
+  }
+  .search-input::placeholder{color:#9a9a9a}
+  .search-input:focus{
+    outline:none;
+    border-color:#0a0a0a;
+    box-shadow:0 0 0 4px rgba(0,0,0,0.05);
+  }
+  .search-clear{
+    position:absolute;right:14px;top:50%;
+    transform:translateY(-50%);
+    background:transparent;border:none;
+    width:30px;height:30px;border-radius:50%;
+    display:none;align-items:center;justify-content:center;
+    cursor:pointer;color:#888;font-size:16px;line-height:1;
+  }
+  .search-clear:hover{background:rgba(0,0,0,0.05);color:#0a0a0a}
+  .search-shell.has-query .search-clear{display:flex}
+  .search-meta{
+    margin-top:14px;font-size:12px;color:#888;
+    letter-spacing:0.02em;
+  }
+  .search-results{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+  .search-empty{
+    background:rgba(0,0,0,0.03);
+    border:1px solid rgba(0,0,0,0.06);
+    border-radius:16px;
+    padding:20px;
+    text-align:center;
+    color:#666;font-size:14px;
+  }
+  .search-card{
+    display:block;
+    background:#fff;
+    border:1px solid rgba(0,0,0,0.06);
+    border-radius:18px;
+    padding:20px 22px;
+    transition:transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .search-card:hover{
+    transform:translateY(-1px);
+    box-shadow:0 6px 22px rgba(0,0,0,0.05);
+    border-color:rgba(0,0,0,0.12);
+  }
+  .search-card-meta{
+    display:flex;align-items:center;gap:8px;
+    font-size:12px;color:#888;
+    margin-bottom:6px;
+  }
+  .search-card-issue{font-weight:600;color:#0a0a0a}
+  .search-card-title{
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:18px;line-height:1.3;letter-spacing:-0.01em;
+    color:#0a0a0a;
+    margin:0 0 8px;
+  }
+  .search-card-snippet{
+    font-size:14px;color:#555;line-height:1.55;
+    margin:0 0 10px;
+  }
+  .search-card-snippet mark{
+    background:#fff5b8;
+    color:inherit;
+    border-radius:3px;
+    padding:1px 2px;
+  }
+  .search-card-cta{
+    font-size:13px;font-weight:600;color:#0a0a0a;
+    display:inline-flex;align-items:center;gap:4px;
+  }
+  .search-fallback{
+    text-align:center;
+    margin-top:8px;
+    font-size:13px;color:#666;
+  }
+  .search-fallback a{font-weight:600;color:#0a0a0a;text-decoration:underline}
+  @media(max-width:640px){
+    .search-block{padding:0 4px}
+    .search-input{font-size:16px;padding:16px 48px 16px 48px}
+  }
+
   /* Beehiiv embed wrapper - we'll insert iframe here once Mark has it */
   .beehiiv-embed{display:none}
   .beehiiv-embed.active{display:block}
@@ -310,6 +421,29 @@
       <h1 class="serif">The science of staying lean.</h1>
       <p class="hero-sub">A weekly letter from Mark &ldquo;Shep&rdquo; Shepherd on GLP-1 medications, metabolism, and the real research behind weight loss. Free. No fluff. Unsubscribe anytime.</p>
 
+      <!-- ISSUE SEARCH -->
+      <div class="search-block" id="issue-search" hidden>
+        <p class="search-head">Missed an issue? Search every one.</p>
+        <div class="search-shell" id="search-shell">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input
+            type="search"
+            class="search-input"
+            id="search-input"
+            placeholder="Search every issue &mdash; try &ldquo;hair&rdquo;, &ldquo;menopause&rdquo;, or &ldquo;maintenance&rdquo;"
+            aria-label="Search The Metabolic Map newsletter archive"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" class="search-clear" id="search-clear" aria-label="Clear search">&times;</button>
+        </div>
+        <p class="search-meta" id="search-meta" hidden></p>
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <noscript>
+        <p class="search-fallback"><a href="https://www.glp1maps.com/deeper">Browse all issues &rarr;</a></p>
+      </noscript>
+
       <div id="signup" class="signup-card">
         <!-- Beehiiv subscribe form -->
         <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="4ad837c9-d51d-4f9e-8653-d261ab4d494c"></script>
@@ -424,6 +558,180 @@
       if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
     });
   });
+</script>
+
+<!-- Issue search: Fuse.js from CDN + live fetch from glp1maps.com -->
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js" defer></script>
+<script>
+(function(){
+  var INDEX_URL = 'https://www.glp1maps.com/api/deeper-index.json';
+  var FUSE_OPTIONS = {
+    keys: [
+      { name: 'subscriberContent.title', weight: 3 },
+      { name: 'newsHook.headline', weight: 2.5 },
+      { name: 'expandedContent.h1', weight: 2.5 },
+      { name: 'subscriberContent.body', weight: 1.5 },
+      { name: 'expandedContent.sections.paragraphs', weight: 1.5 },
+      { name: 'expandedContent.faq.question', weight: 2 },
+      { name: 'expandedContent.faq.answer', weight: 1 },
+      { name: 'subscriberContent.shepsTheme', weight: 1.5 },
+      { name: 'subscriberContent.scripture.reference', weight: 1 },
+      { name: 'subscriberContent.scripture.text', weight: 0.5 }
+    ],
+    threshold: 0.35,
+    ignoreLocation: true,
+    includeMatches: true,
+    minMatchCharLength: 3
+  };
+  var SNIPPET_WORDS = 30;
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+
+  function formatDate(iso){
+    if(!iso) return '';
+    var p = iso.split('-');
+    if(p.length !== 3) return iso;
+    var d = new Date(Date.UTC(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10)));
+    return d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
+  }
+
+  function keyWeight(key){
+    for (var i=0; i<FUSE_OPTIONS.keys.length; i++){
+      if (FUSE_OPTIONS.keys[i].name === key) return FUSE_OPTIONS.keys[i].weight;
+    }
+    return 1;
+  }
+
+  function buildSnippet(text, start, end){
+    var before = text.slice(0, start);
+    var hit = text.slice(start, end + 1);
+    var after = text.slice(end + 1);
+    var bw = before.split(/\s+/).filter(Boolean);
+    var aw = after.split(/\s+/).filter(Boolean);
+    var bc = Math.min(Math.floor(SNIPPET_WORDS / 2), bw.length);
+    var ac = Math.min(SNIPPET_WORDS - bc, aw.length);
+    var bs = bw.slice(-bc).join(' ');
+    var as = aw.slice(0, ac).join(' ');
+    return {
+      before: (bc < bw.length ? '… ' : '') + bs + (bs ? ' ' : ''),
+      hit: hit,
+      after: (as ? ' ' : '') + as + (ac < aw.length ? ' …' : '')
+    };
+  }
+
+  function pickSnippet(result){
+    if (!result.matches || result.matches.length === 0) return null;
+    var sorted = result.matches.slice().sort(function(a,b){
+      return keyWeight(b.key) - keyWeight(a.key);
+    });
+    for (var i=0; i<sorted.length; i++){
+      var m = sorted[i];
+      if (!m.value || !m.indices || m.indices.length === 0) continue;
+      var pair = m.indices[0];
+      return buildSnippet(m.value, pair[0], pair[1]);
+    }
+    return null;
+  }
+
+  function renderResults(results, total){
+    var listEl = document.getElementById('search-results');
+    var metaEl = document.getElementById('search-meta');
+    if (!results.length){
+      metaEl.hidden = false;
+      metaEl.textContent = 'No matches';
+      listEl.innerHTML = '<div class="search-empty">No matches yet. Try a broader term.</div>';
+      return;
+    }
+    metaEl.hidden = false;
+    metaEl.textContent = 'Showing ' + results.length + ' of ' + total + ' issue' + (total===1?'':'s');
+    var html = results.map(function(r){
+      var item = r.item;
+      var snippet = pickSnippet(r);
+      var snippetHtml = '';
+      if (snippet){
+        snippetHtml = '<p class="search-card-snippet">' +
+          escapeHtml(snippet.before) +
+          '<mark>' + escapeHtml(snippet.hit) + '</mark>' +
+          escapeHtml(snippet.after) +
+          '</p>';
+      }
+      return '' +
+        '<a class="search-card" href="' + escapeHtml(item.url) + '">' +
+          '<div class="search-card-meta">' +
+            '<span class="search-card-issue">Issue #' + item.issueNumber + '</span>' +
+            '<span>·</span>' +
+            '<span>' + escapeHtml(formatDate(item.publishDate)) + '</span>' +
+          '</div>' +
+          '<p class="search-card-title">' + escapeHtml(item.subscriberContent.title) + '</p>' +
+          snippetHtml +
+          '<span class="search-card-cta">Read full issue &rarr;</span>' +
+        '</a>';
+    }).join('');
+    listEl.innerHTML = html;
+  }
+
+  function showFallback(){
+    var block = document.getElementById('issue-search');
+    if (!block) return;
+    block.hidden = false;
+    block.innerHTML = '<p class="search-fallback"><a href="https://www.glp1maps.com/deeper">Browse all issues &rarr;</a></p>';
+  }
+
+  function init(){
+    if (typeof Fuse === 'undefined'){ showFallback(); return; }
+    fetch(INDEX_URL, { mode: 'cors' })
+      .then(function(r){ if(!r.ok) throw new Error('bad status'); return r.json(); })
+      .then(function(data){
+        if (!Array.isArray(data) || data.length === 0){ showFallback(); return; }
+        var block = document.getElementById('issue-search');
+        block.hidden = false;
+        var input = document.getElementById('search-input');
+        var shell = document.getElementById('search-shell');
+        var clear = document.getElementById('search-clear');
+        var meta = document.getElementById('search-meta');
+        var list = document.getElementById('search-results');
+        var fuse = new Fuse(data, FUSE_OPTIONS);
+        var debounce = null;
+
+        function run(){
+          var q = input.value.trim();
+          if (!q){
+            shell.classList.remove('has-query');
+            meta.hidden = true;
+            list.innerHTML = '';
+            return;
+          }
+          shell.classList.add('has-query');
+          var results = fuse.search(q).slice(0, 10);
+          renderResults(results, data.length);
+        }
+
+        input.addEventListener('input', function(){
+          clearTimeout(debounce);
+          debounce = setTimeout(run, 150);
+        });
+        clear.addEventListener('click', function(){
+          input.value = '';
+          run();
+          input.focus();
+        });
+      })
+      .catch(function(){ showFallback(); });
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){
+      // Give the deferred Fuse script a tick to land.
+      setTimeout(init, 0);
+    });
+  } else {
+    setTimeout(init, 0);
+  }
+})();
 </script>
 
 </body>
